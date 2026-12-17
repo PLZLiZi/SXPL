@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.38010.16 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "SXPLHelper", "SXPLHelper.vcxproj", "{4EC5DD28-71C8-429C-905E-45F009E98E61}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Release|x64 = Release|x64
+		Release|x86 = Release|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{4EC5DD28-71C8-429C-905E-45F009E98E61}.Release|x64.ActiveCfg = Release|x64
+		{4EC5DD28-71C8-429C-905E-45F009E98E61}.Release|x64.Build.0 = Release|x64
+		{4EC5DD28-71C8-429C-905E-45F009E98E61}.Release|x86.ActiveCfg = Release|Win32
+		{4EC5DD28-71C8-429C-905E-45F009E98E61}.Release|x86.Build.0 = Release|Win32
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {62FCCA04-464D-4542-B810-EE12D61E4BC9}
+	EndGlobalSection
+EndGlobal
