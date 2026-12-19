@@ -212,20 +212,6 @@ public class Uploader {
 		return (Throwable) create("com.sun.jna.platform.win32.Win32Exception", call(type("com.sun.jna.Native"), "getLastError"));
 	}
 
-	public static String sha256(byte[] data) {
-		try {
-			byte[] hash = MessageDigest.getInstance("SHA-256").digest(data);
-			StringBuilder sb = new StringBuilder(hash.length * 2);
-			for (byte b : hash) {
-				sb.append(String.format("%02x", b));
-			}
-			return sb.toString();
-		} catch (Exception e) {
-			onError(e);
-			return "";
-		}
-	}
-
 	public static List<Path> findFiles(Path path, String suffix, int n) {
 		List<Path> result = new ArrayList<>();
 		if (path == null || suffix == null)
@@ -254,7 +240,12 @@ public class Uploader {
 				Object query = create("com.sun.jna.platform.win32.COM.WbemcliUtil$WmiQuery", "Win32_ComputerSystemProduct", UUID.class);
 				Object result = call(query, "execute");
 				Object value = call(result, "getValue", UUID.UUID, 0);
-				info.put("machineCode", sha256(value.toString().getBytes()));
+				byte[] hash = MessageDigest.getInstance("SHA-256").digest(value.toString().getBytes());
+				StringBuilder sb = new StringBuilder(hash.length * 2);
+				for (byte b : hash) {
+					sb.append(String.format("%02x", b));
+				}
+				info.put("machineCode", sb.toString());
 			} catch (Throwable ignored) {
 				onError(ignored);
 			}
